@@ -120,7 +120,7 @@ Six 6-week tracks. Each links the SOPs in order.
 | **Security analyst** | [Malware](Security/Analysis/sop-malware-analysis.md) fundamentals | [Reverse engineering](Security/Analysis/sop-reverse-engineering.md) | Advanced malware, IOC generation |
 | **Pentester** | [Web app security](Security/Pentesting/sop-web-application-security.md) | [Linux](Security/Pentesting/sop-linux-pentest.md) + [AD](Security/Pentesting/sop-ad-pentest.md) | [Mobile](Security/Pentesting/sop-mobile-security.md) + [firmware](Security/Pentesting/sop-firmware-reverse-engineering.md) |
 | **Bug bounty** | [Web app](Security/Pentesting/sop-web-application-security.md) + [bug bounty](Security/Pentesting/sop-bug-bounty.md) | [Vulnerability research](Security/Pentesting/sop-vulnerability-research.md) | Live programs |
-| **CTF** | [Reverse engineering](Security/Analysis/sop-reverse-engineering.md) + [crypto](Security/Analysis/sop-cryptography-analysis.md) | Pwn and web challenges | Competition practice |
+| **CTF** | [Reverse engineering](Security/Analysis/sop-reverse-engineering.md) + [crypto](Security/Analysis/sop-cryptography-analysis.md) | [Pwn](CTF/Writeups/Sample_Pwn_Ret2win_Writeup.md) and [web](CTF/Writeups/Sample_Web_SQLi_Writeup.md) challenges | Competition practice |
 | **DFIR** | [Forensics](Security/Analysis/sop-forensics-investigation.md) + [hashing](Security/Analysis/sop-hash-generation-methods.md) | [Malware](Security/Analysis/sop-malware-analysis.md) + incident response | Memory forensics, timelines |
 
 ---

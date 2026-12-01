@@ -137,6 +137,8 @@ See [[intel-codex/Verification-Status|Verification Status]] for when each SOP's 
 2. [[intel-codex/Security/Pentesting/sop-vulnerability-research|Vulnerability Research]]
 3. [[intel-codex/Security/Analysis/sop-cryptography-analysis|Cryptography Analysis]]
 4. [[intel-codex/CTF/CTF_Challenge_Methodology|CTF Methodology]]
+5. [[intel-codex/CTF/Writeups/Sample_Pwn_Ret2win_Writeup|Ret2win Writeup]] ← First worked pwn challenge
+6. [[intel-codex/CTF/Writeups/Writeups-Index|CTF Writeups]] ← All worked examples
 
 ### Mobile Security Testing
 1. [[intel-codex/Security/Pentesting/sop-mobile-security|Mobile Security (iOS/Android)]]
