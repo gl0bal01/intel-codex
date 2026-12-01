@@ -8,7 +8,7 @@ tags:
   - writeups
   - capture-the-flag
   - learning-resources
-updated: 2026-11-07
+updated: 2026-12-01
 ---
 
 # CTF Writeups Index
@@ -19,12 +19,12 @@ updated: 2026-11-07
 
 ## 📊 Overview
 
-Four sample writeups, one per core category. Each follows the same template (Summary → Analysis → Solution → Flag → Reflection → References), so any of them can be copied as the starting point for your own.
+Five sample writeups, one for each core category except misc. All follow the same template (Summary → Analysis → Solution → Flag → Reflection → References), so any of them can be copied as the starting point for your own; [[Writeup-Template|Writeup Template]] is a blank copy with per-section guidance.
 
-The decryptions, extracted data, keys and flags shown were reproduced by running each writeup's own code and local tools against a rebuilt challenge. Transcripts against a remote challenge host or a GUI tool are illustrative. The challenges and events themselves are fictional teaching examples.
+The decryptions, extracted data, keys and flags shown were reproduced by running each writeup's own code and local tools against a rebuilt challenge; the rebuild recipe (source, build command, server or image script) is in each writeup's "How the Challenge Was Built" appendix. Transcripts against a remote challenge host or a GUI tool are illustrative.
 
-**Total Writeups**: 4
-**Categories**: Cryptography (1) | Web Exploitation (1) | Forensics (1) | Reverse Engineering (1)
+**Total Writeups**: 5
+**Categories**: Cryptography (1) | Web Exploitation (1) | Binary Exploitation / Pwn (1) | Forensics (1) | Reverse Engineering (1)
 
 ---
 
@@ -90,12 +90,27 @@ The decryptions, extracted data, keys and flags shown were reproduced by running
 
 ---
 
+### 💻 Binary Exploitation / Pwn
+
+#### [[Sample_Pwn_Ret2win_Writeup|Ret2win]]
+- **Challenge**: Return to Sender
+- **Points**: 100
+- **Event**: Beginner CTF 2024
+- **Concepts**: Stack overflow, de Bruijn pattern, ret2win, stack alignment, pwntools
+- **What You'll Learn**:
+  - Measuring the overflow offset with `pwn cyclic` instead of guessing it
+  - Reading mitigations off `checksec` and `readelf`: no PIE, no canary, NX on
+  - Why one extra `ret` gadget keeps the stack 16-byte aligned, shown on a sibling binary that crashes without it
+- **Completion Time**: 1 hour
+
+---
+
 ## 🎯 Using These Writeups
 
 ### For Learning
 1. **Attempt first**: try a similar challenge before reading the solution
 2. **Follow the reasoning**, not just the commands, including the dead ends
-3. **Re-run the code**: the Python and C blocks are complete and runnable
+3. **Re-run the code**: the Python and C blocks are complete and runnable against the challenge rebuilt from each writeup's appendix
 4. **Study the reflection sections**: they name what to try first next time
 
 ### Common Workflow
@@ -108,6 +123,8 @@ The decryptions, extracted data, keys and flags shown were reproduced by running
 ---
 
 ## 💡 Tips for Writing Your Own Writeups
+
+Start from [[Writeup-Template|Writeup Template]]: it has the section order, a runnable `solve.py` skeleton, the rating table and a pre-publish checklist.
 
 ### Essential Sections
 1. **Challenge Summary** - Quick overview and description
@@ -134,7 +151,7 @@ The decryptions, extracted data, keys and flags shown were reproduced by running
 
 ### Cryptography Track
 1. Start: [[Sample_Crypto_Caesar_Writeup|Caesar Cipher with Twist]]
-2. Practice: picoCTF crypto challenges
+2. Practice: CyLab Security Academy (formerly picoCTF) crypto challenges
 3. Study: [[sop-cryptography-analysis|Cryptography Analysis SOP]]
 4. Advanced: CryptoHack
 
@@ -146,7 +163,7 @@ The decryptions, extracted data, keys and flags shown were reproduced by running
 
 ### Forensics Track
 1. Start: [[Sample_Forensics_Steganography_Writeup|Steganography Challenge]]
-2. Practice: picoCTF forensics challenges
+2. Practice: CyLab Security Academy (formerly picoCTF) forensics challenges
 3. Study: [[sop-forensics-investigation|Forensics Investigation SOP]]
 4. Advanced: DFIR CTF competitions
 
@@ -157,9 +174,10 @@ The decryptions, extracted data, keys and flags shown were reproduced by running
 4. Advanced: malware analysis CTFs ([[sop-malware-analysis|Malware Analysis SOP]])
 
 ### Binary Exploitation (Pwn) Track
-1. Start: the pwn sections of [[CTF_Challenge_Methodology|Methodology]] and [[CTF_Cheat_Sheets|Cheat Sheets]]
+1. Start: [[Sample_Pwn_Ret2win_Writeup|Ret2win]]
 2. Practice: pwn.college
 3. Study: [[sop-vulnerability-research|Vulnerability Research SOP]]
+4. Advanced: heap exploitation (how2heap) and live CTF pwn challenges
 
 ---
 
@@ -168,12 +186,13 @@ The decryptions, extracted data, keys and flags shown were reproduced by running
 - [[CTF_Challenge_Methodology|CTF Challenge Methodology]] - Systematic approach to solving CTF challenges
 - [[CTF_Tools]] - Essential tools for each category
 - [[CTF_Cheat_Sheets|CTF Cheat Sheets]] - Copy-paste commands and payloads
+- [[Writeup-Template|Writeup Template]] - Blank writeup with per-section guidance
 - More practice platforms: https://gl0bal01.com/blog/ctf-platforms-training
 
 ---
 
-**Navigation:** [[CTF-Index|🏠 CTF Main]] | [[CTF_Challenge_Methodology|📖 Methodology]] | [[CTF_Cheat_Sheets|📋 Cheat Sheets]] | [[CTF_Tools|🛠️ Tools]]
+**Navigation:** [[CTF-Index|🏠 CTF Main]] | [[CTF_Challenge_Methodology|📖 Methodology]] | [[CTF_Cheat_Sheets|📋 Cheat Sheets]] | [[CTF_Tools|🛠️ Tools]] | [[Writeup-Template|📝 Template]]
 
 ---
 
-**Last Updated:** 2026-11-07
+**Last Updated:** 2026-12-01

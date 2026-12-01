@@ -4,7 +4,7 @@ title: Digital Forensics Investigation SOP
 description: "Conduct digital forensics: disk imaging, memory analysis, artifact recovery, timeline creation & chain of custody. Tools: FTK, Autopsy, Volatility."
 tags: [sop, forensics, incident-response, dfir, investigation]
 template_version: 2026-04-25
-updated: 2026-10-30
+updated: 2026-12-01
 ---
 
 # Digital Forensics Investigation SOP
@@ -1422,8 +1422,12 @@ Digital Security:
 - [[../../Investigations/Techniques/sop-legal-ethics|Legal & Ethics]] - Authorization, jurisdiction, prohibited actions
 - [[../../Investigations/Techniques/sop-opsec-plan|OPSEC Planning]] - Investigator OPSEC during live response
 
+**CTF practice:**
+- [[Sample_Forensics_Steganography_Writeup|Steganography Writeup]] - PNG metadata and LSB extraction, worked end to end on a rebuildable image
+- [[CTF_Challenge_Methodology|CTF Challenge Methodology]] - PCAP, memory and disk-image triage for CTF challenges
+
 ---
 
 **Version:** 2.0
-**Last Updated:** 2026-10-30
+**Last Updated:** 2026-12-01
 **Review Frequency:** Quarterly (cloud, mobile-vendor, and Volatility ecosystems rot fastest)

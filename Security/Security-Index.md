@@ -165,6 +165,10 @@ See individual SOP pages for detailed tool lists.
 - [TryHackMe](https://tryhackme.com/) – Guided security training
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security)
 
+**CTF Practice:**
+- [[../CTF/CTF-Index|CTF Getting Started]] – Methodology, tools and cheat sheets
+- [[../CTF/Writeups/Writeups-Index|CTF Writeups]] – Worked examples on rebuildable challenges
+
 **Certifications:**
 - OSCP – Offensive Security Certified Professional
 - GPEN – GIAC Penetration Tester

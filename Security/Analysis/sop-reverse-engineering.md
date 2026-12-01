@@ -3,7 +3,7 @@ type: sop
 title: Reverse Engineering
 description: "Binary reverse engineering: Ghidra, IDA Pro, disassembly, decompilation, debugging & crash triage for security research and CTF challenges."
 created: 2025-10-11
-updated: 2026-10-31
+updated: 2026-12-01
 template_version: 2026-09-20
 tags:
   - sop
@@ -2213,9 +2213,13 @@ emit data.bin | xor 0x13 | zl | xtp url | peek
 - **Crackmes.one:** https://crackmes.one/ (reversing challenges)
 - **ReverseEngineering.StackExchange:** https://reverseengineering.stackexchange.com/
 - **CTFtime:** https://ctftime.org/ (CTF competitions with RE challenges)
-- **PicoCTF:** https://picoctf.org/ (beginner-friendly CTF)
+- **CyLab Security Academy** (formerly picoCTF): https://cylabacademy.org/ (beginner-friendly CTF)
 - **HackTheBox:** https://www.hackthebox.com/ (reversing & exploitation)
 - **Pwnable.kr / Pwnable.tw:** https://pwnable.kr/ / https://pwnable.tw/ (binary exploitation wargames)
+
+### Worked CTF Example
+
+- [[Sample_RevEng_Crackme_Writeup|License-validator crackme writeup]] - Find the check in a decompiler, derive a valid key, confirm it against the binary; triage flow in [[CTF_Challenge_Methodology|CTF Challenge Methodology]]
 
 ### Online Courses
 
@@ -2433,5 +2437,5 @@ OPSEC for the analyst (lab isolation, sample handling, network egress): see [[..
 ---
 
 **Version:** 1.0
-**Last Updated:** 2026-10-31
+**Last Updated:** 2026-12-01
 **Review Frequency:** Annual (slow-rot fundamentals; tool releases, CLI syntax and mitigation defaults drift faster)

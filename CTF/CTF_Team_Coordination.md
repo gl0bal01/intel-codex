@@ -7,12 +7,25 @@ tags:
   - coordination
   - communication
   - strategy
-updated: 2026-11-07
+updated: 2026-12-01
 ---
 
 # 🤝 CTF Team Coordination Guide
 
 Quick-reference guide for effective CTF team collaboration during competitions.
+
+## Table of Contents
+
+1. [Team Roles (Quick Assignment)](#-team-roles-quick-assignment)
+2. [Communication Setup](#-communication-setup)
+3. [Challenge Tracking](#-challenge-tracking)
+4. [Flag Submission](#-flag-submission)
+5. [Time Management](#-time-management)
+6. [Quick Communication Templates](#-quick-communication-templates)
+7. [Crisis Protocols](#-crisis-protocols)
+8. [Pre-CTF Checklist](#-pre-ctf-checklist)
+9. [Post-CTF Retro](#-post-ctf-retro)
+10. [Related Resources](#-related-resources)
 
 ---
 
@@ -229,4 +242,4 @@ Writeups to publish (respect the event's embargo):
 
 ---
 
-**Last Updated:** 2026-11-07
+**Last Updated:** 2026-12-01

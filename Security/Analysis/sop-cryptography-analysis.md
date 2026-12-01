@@ -11,7 +11,7 @@ tags:
   - rsa
   - password-cracking
   - ctf
-updated: 2026-11-02
+updated: 2026-12-01
 ---
 
 # Cryptography Analysis SOP
@@ -1060,6 +1060,8 @@ unzip CyberChef_*.zip -d CyberChef
 firefox CyberChef/CyberChef_v*.html
 ```
 
+**Worked examples:** [[Sample_Crypto_Caesar_Writeup|Caesar cipher writeup]] (a progressive shift found by brute force and confirmed with a crib) and the RSA-triage checklist in [[CTF_Challenge_Methodology|CTF Challenge Methodology]]. Copy-paste snippets: [[CTF_Cheat_Sheets|CTF Cheat Sheets]].
+
 ---
 
 ## Post-Quantum Cryptography
@@ -1279,7 +1281,7 @@ pip install hashid            # Hash identification
 ### CTF & Practice Platforms
 - **OverTheWire - Krypton** - [overthewire.org/wargames/krypton](https://overthewire.org/wargames/krypton/)
   - Cryptography wargame challenges
-- **PicoCTF** - [picoctf.org](https://picoctf.org/)
+- **CyLab Security Academy** (formerly picoCTF) - [cylabacademy.org](https://cylabacademy.org/)
   - Beginner-friendly CTF with crypto challenges
 - **Root-Me - Cryptanalysis** - [root-me.org](https://www.root-me.org/)
   - French platform with cryptanalysis challenges
@@ -1329,6 +1331,6 @@ Cryptographic analysis spans defensive testing, CTF training, academic research,
 ---
 
 **Version:** 2.1
-**Last Updated:** 2026-11-02
+**Last Updated:** 2026-12-01
 **Focus:** Practical cryptanalysis for security research and CTF challenges
 **Review Frequency:** Semi-annual (medium-rot — tooling churn, CVE drift, post-quantum migration tracking)

@@ -7,7 +7,7 @@ tags:
   - reference
   - quickstart
   - commands
-updated: 2026-11-07
+updated: 2026-12-01
 ---
 
 # 🚀 CTF Cheat Sheets Collection
@@ -15,6 +15,18 @@ updated: 2026-11-07
 Quick reference guides for common CTF challenge types and techniques. Decision flow per category: [[CTF_Challenge_Methodology|Methodology]]. Installs: [[CTF_Tools]].
 
 > **CTF and lab targets only.** Run these against challenge infrastructure you are authorized to attack. See [[sop-legal-ethics|Legal & Ethics]].
+
+## Table of Contents
+
+1. [Web Exploitation](#-web-exploitation)
+2. [Cryptography](#-cryptography)
+3. [Binary Exploitation & Reverse Engineering](#-binary-exploitation--reverse-engineering)
+4. [Forensics](#-forensics)
+5. [Network & Protocols](#-network--protocols)
+6. [Python Quick Scripts](#-python-quick-scripts)
+7. [One-Liners & Bash Scripts](#-one-liners--bash-scripts)
+8. [CTF-Specific Commands](#-ctf-specific-commands)
+9. [Useful Resources](#-useful-resources)
 
 ---
 
@@ -188,6 +200,8 @@ PHP gadget chains: [phpggc](https://github.com/ambionics/phpggc). Java: [ysoseri
 
 ## 🔐 Cryptography
 
+Deeper coverage: [[sop-cryptography-analysis|Cryptography Analysis SOP]]. Which attack to try first: [[CTF_Challenge_Methodology|Methodology]] (RSA triage).
+
 ### Common Encodings
 ```bash
 # Base64
@@ -256,7 +270,7 @@ nth --text '5f4dcc3b5aa765d61d8327deb882cf99'   # name-that-hash: hashcat + John
 
 ### Hash Cracking
 ```bash
-# Kali ships rockyou gzipped: sudo gunzip /usr/share/wordlists/rockyou.txt.gz
+# Kali ships rockyou gzipped: sudo gunzip /usr/share/wordlists/rockyou.txt.gz [verify 2026-12-01]
 hashcat -m 0 -a 0 hash.txt /usr/share/wordlists/rockyou.txt
 hashcat -m 0 -a 0 hash.txt /usr/share/wordlists/rockyou.txt -r /usr/share/hashcat/rules/best64.rule
 hashcat -m 0 -a 3 hash.txt '?l?l?l?l?d?d'   # mask: 4 lowercase + 2 digits
@@ -333,6 +347,8 @@ def looks_like_ecb(ct: bytes, bs=16) -> bool:   # repeated plaintext blocks -> r
 
 ## 💾 Binary Exploitation & Reverse Engineering
 
+Deeper coverage: [[sop-reverse-engineering|Reverse Engineering SOP]] and [[sop-vulnerability-research|Vulnerability Research SOP]] (heap exploitation). Worked example: [[Sample_RevEng_Crackme_Writeup|crackme writeup]].
+
 ### GDB Commands
 ```text
 # Basic debugging
@@ -364,7 +380,8 @@ readelf -h binary
 
 # Security mitigations
 pwn checksec ./binary      # pwntools
-checksec --file=./binary   # checksec.sh 2.x (Kali); 3.x syntax: checksec file ./binary
+# checksec.sh 2.x (Kali); 3.x syntax: checksec file ./binary [verify 2026-12-01]
+checksec --file=./binary
 ```
 
 ### Cyclic Patterns (Offset Finding)
@@ -462,6 +479,8 @@ syscall
 
 ## 🕵️ Forensics
 
+Deeper coverage: [[sop-forensics-investigation|Forensics Investigation SOP]]. Worked example: [[Sample_Forensics_Steganography_Writeup|steganography writeup]].
+
 ### File Analysis
 ```bash
 # File type identification
@@ -472,11 +491,11 @@ xxd filename | head
 exiftool image.jpg
 strings filename | grep -i flag
 
-# Binwalk for embedded files (v2.4.3; Kali's v3 Rust rewrite is the separate binwalk3 command)
+# Binwalk for embedded files: v2 (2.4.3 Debian/Kali, 2.3.4 Ubuntu 24.04) [verify 2026-12-01]; Kali's v3 Rust rewrite is the separate binwalk3 command
 binwalk filename
 binwalk -e filename     # extract to _filename.extracted/
 binwalk -Me filename    # recursive extraction
-binwalk3 -e filename    # v3: extracts to extractions/filename.extracted/
+binwalk3 -e filename    # v3: extracts to extractions/filename.extracted/ (per-version flags and output dirs: see CTF_Tools, Binwalk)
 
 # Foremost file carving
 foremost -i image.dd
@@ -539,6 +558,8 @@ icat -o 2048 disk.img 1234 > out    # extract by inode number from fls
 ---
 
 ## 📡 Network & Protocols
+
+Deeper coverage: PCAP triage in [[CTF_Challenge_Methodology|Methodology]] (Network Analysis); scanning methodology in [[sop-linux-pentest|Linux Pentesting SOP]].
 
 ### Port Scanning
 ```bash
@@ -662,14 +683,7 @@ env | grep -i flag            # flags planted in environment variables
 - **OWASP Testing Guide**: https://owasp.org/www-project-web-security-testing-guide/
 
 ### Practice Platforms
-- **CyLab Security Academy** (formerly picoCTF.org): https://cylabacademy.org/
-- **OverTheWire**: https://overthewire.org/
-- **TryHackMe**: https://tryhackme.com/
-- **Hack The Box**: https://www.hackthebox.com/
-- **CryptoHack**: https://cryptohack.org/
-- **pwn.college**: https://pwn.college/
-- **PortSwigger Web Security Academy**: https://portswigger.net/web-security
-- **CTFtime** (event calendar): https://ctftime.org/
+The platform table lives in one place: [[CTF-Index#Practice Platforms|CTF Getting Started]].
 
 Environment setup (venv, wordlists, installs): [[CTF_Tools]].
 
@@ -679,4 +693,4 @@ Environment setup (venv, wordlists, installs): [[CTF_Tools]].
 
 ---
 
-**Last Updated:** 2026-11-07
+**Last Updated:** 2026-12-01

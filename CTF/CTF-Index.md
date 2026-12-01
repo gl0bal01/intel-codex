@@ -9,7 +9,7 @@ tags:
   - cryptography
   - reverse-engineering
   - forensics
-updated: 2026-11-07
+updated: 2026-12-01
 ---
 
 # CTF Getting Started Guide
@@ -102,7 +102,7 @@ If competing with a team, see [[CTF_Team_Coordination]] for:
 - Keep detailed notes of what you tried
 - Screenshot important findings
 - Write writeups after solving challenges
-- See [[Writeups-Index|Writeups Index]] for structure
+- Start from [[Writeup-Template|the writeup template]]; structure and tips in [[Writeups-Index|Writeups Index]]
 
 ## Essential Skills to Develop
 
@@ -143,7 +143,7 @@ If competing with a team, see [[CTF_Team_Coordination]] for:
 
 | Platform | Best for |
 |---|---|
-| [CyLab Security Academy](https://cylabacademy.org/) (formerly picoCTF.org) | Beginners - free CMU platform; self-paced CTF challenges and live competitions |
+| [CyLab Security Academy](https://cylabacademy.org/) (formerly picoCTF.org) [verify 2026-12-01] | Beginners - free CMU platform; self-paced CTF challenges and live competitions |
 | [OverTheWire](https://overthewire.org/wargames/) | Wargames over SSH - Linux basics (Bandit), web (Natas), binary (Narnia, Behemoth) |
 | [Hack The Box](https://www.hackthebox.com/) | Vulnerable machines plus category challenges |
 | [TryHackMe](https://tryhackme.com/) | Guided learning paths, labs run in your browser |
@@ -171,6 +171,7 @@ Worked examples - read them after attempting a similar challenge. Template and s
 - [[Sample_Crypto_Caesar_Writeup|Crypto - Caesar cipher]]
 - [[Sample_Web_SQLi_Writeup|Web - SQL injection]]
 - [[Sample_RevEng_Crackme_Writeup|Reverse Engineering - crackme]]
+- [[Sample_Pwn_Ret2win_Writeup|Binary exploitation - ret2win]]
 - [[Sample_Forensics_Steganography_Writeup|Forensics - steganography]]
 
 ## Tips for Success
@@ -192,6 +193,7 @@ Worked examples - read them after attempting a similar challenge. Template and s
 | Commands and payloads at a glance | [[CTF_Cheat_Sheets\|Cheat Sheets]] |
 | Playing as a team | [[CTF_Team_Coordination\|Team Coordination]] |
 | Worked solutions and a writeup template | [[Writeups-Index\|Writeups]] |
+| A blank writeup to fill in | [[Writeup-Template\|Writeup Template]] |
 
 ---
 
@@ -199,4 +201,4 @@ Worked examples - read them after attempting a similar challenge. Template and s
 
 ---
 
-**Last Updated:** 2026-11-07
+**Last Updated:** 2026-12-01

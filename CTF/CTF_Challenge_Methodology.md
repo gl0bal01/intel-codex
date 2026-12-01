@@ -7,7 +7,7 @@ tags:
   - systematic-approach
   - problem-solving
   - strategy
-updated: 2026-11-07
+updated: 2026-12-01
 ---
 
 # 🎯 CTF Challenge Methodology Guide
@@ -15,6 +15,20 @@ updated: 2026-11-07
 Systematic approaches for solving different types of CTF challenges
 
 This page is one decision flow among many valid ones: what to check first, what the result tells you, what to try next. Payload lists live in [[CTF_Cheat_Sheets]], installs in the [[CTF_Tools|Tools guide]]. Only attack CTF infrastructure and your own labs, within the event rules; see [[sop-legal-ethics|Legal & Ethics]].
+
+## Table of Contents
+
+1. [Universal CTF Methodology](#-universal-ctf-methodology)
+2. [Web Exploitation Methodology](#-web-exploitation-methodology)
+3. [Cryptography Methodology](#-cryptography-methodology)
+4. [Binary Exploitation Methodology](#-binary-exploitation-methodology)
+5. [Reverse Engineering Methodology](#-reverse-engineering-methodology)
+6. [Forensics Methodology](#-forensics-methodology)
+7. [Network Analysis Methodology](#-network-analysis-methodology)
+8. [Miscellaneous Challenge Methodology](#-miscellaneous-challenge-methodology)
+9. [Time Management in Challenges](#-time-management-in-challenges)
+10. [Cognitive Approaches](#-cognitive-approaches)
+11. [Challenge Documentation Template](#-challenge-documentation-template)
 
 ---
 
@@ -470,7 +484,7 @@ binwalk -Me evidence.bin           # recursive extraction
 foremost -i evidence.dd -o output/
 ```
 
-The `binwalk` package is v2.x (2.4.3 Debian/Kali, 2.3.4 Ubuntu 24.04). The Rust rewrite (v3) is a separate Kali package and command, `binwalk3`: `-e` and `-M` still work, but extractions land in `extractions/<file>.extracted/` and the output-directory flag is `-d` (v2: `-C`).
+The `binwalk` package is v2.x (2.4.3 Debian/Kali, 2.3.4 Ubuntu 24.04). The Rust rewrite (v3) is a separate Kali package and command, `binwalk3`: `-e` and `-M` still work, but extractions land in `extractions/<file>.extracted/` instead of `_<file>.extracted/`, and the directory flag is `-C`/`--directory` in both v2 and the released v3.1.0 (unreleased upstream master renames the short form to `-d`, so scripts should use `--directory`). Per-version flags and output dirs: [[CTF_Tools|Tools → Binwalk]]. [verify 2026-12-01]
 
 ### Phase 2: Disk Images and Data Recovery
 ```bash
@@ -509,7 +523,7 @@ vol -f mem.lime -s ./symbols linux.pstree
 vol -f mem.lime -s ./symbols linux.bash
 ```
 
-Volatility 3 has no `imageinfo` or `--profile`; the OS layer is detected automatically. If `--virtaddr` dumps nothing, retry the same offset with `--physaddr`. Linux ISF banners must match the dump's kernel exactly.
+Volatility 3 has no `imageinfo` or `--profile`; the OS layer is detected automatically [verify 2026-12-01]. If `--virtaddr` dumps nothing, retry the same offset with `--physaddr`. Linux ISF banners must match the dump's kernel exactly.
 
 ### Phase 4: Steganography
 - **PNG / BMP:** LSB hiding works because the format is lossless. Run `zsteg -a` first, then `zsteg -E <payload> image.png` to extract what it finds.
@@ -637,7 +651,7 @@ intext:"target" filetype:xlsx
 "target.com" inurl:admin
 ```
 
-Google retired the `cache:` operator in 2024; use the Wayback Machine (`https://web.archive.org/web/*/target.com`) for old versions of a page. Image work: [[sop-image-video-osint|Image & Video OSINT SOP]].
+Google retired the `cache:` operator in 2024 [verify 2026-12-01]; use the Wayback Machine (`https://web.archive.org/web/*/target.com`) for old versions of a page. Image work: [[sop-image-video-osint|Image & Video OSINT SOP]].
 
 ### Newer Categories
 First moves for categories outside the classic six; each links the vault SOP that goes deeper.
@@ -738,4 +752,4 @@ ELIMINATION CHECKLIST
 
 ---
 
-**Last Updated:** 2026-11-07
+**Last Updated:** 2026-12-01

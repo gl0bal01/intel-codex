@@ -7,10 +7,25 @@ tags:
   - setup
   - environment
   - guide
-updated: 2026-11-07
+updated: 2026-12-01
 ---
 
 # 🔧 CTF Essential Tools Setup Guide
+
+## Table of Contents
+
+1. [Operating System Setup](#-operating-system-setup)
+2. [Environment Setup](#-environment-setup)
+3. [Web Exploitation Tools](#-web-exploitation-tools)
+4. [Cryptography Tools](#-cryptography-tools)
+5. [Binary Analysis & Reverse Engineering](#-binary-analysis--reverse-engineering)
+6. [Forensics Tools](#-forensics-tools)
+7. [Network Analysis Tools](#-network-analysis-tools)
+8. [Python Environment](#-python-environment)
+9. [Docker Containers](#-docker-containers)
+10. [Quick Setup Script](#-quick-setup-script)
+11. [Tool Categories Quick Reference](#-tool-categories-quick-reference)
+12. [Official Resources](#-official-resources)
 
 ## 🐧 Operating System Setup
 
@@ -75,7 +90,7 @@ sudo apt install zaproxy          # Kali only
 ```bash
 # Essential web tools
 sudo apt install curl wget httpie
-pip install requests beautifulsoup4 selenium
+pip install requests urllib3 beautifulsoup4 selenium scrapy   # HTTP clients and scraping
 
 # Browsers (Debian/Kali names; on Ubuntu, apt's firefox/chromium-browser only install the snap)
 sudo apt install firefox-esr chromium
@@ -105,14 +120,14 @@ sudo git clone --depth 1 https://github.com/danielmiessler/SecLists.git /usr/sha
 ```bash
 sudo apt install whatweb             # fingerprint the web stack
 
-# Nikto - Kali: sudo apt install nikto (2.6.1); Debian non-free / Ubuntu multiverse ship 2.1.5
+# Nikto - Kali: sudo apt install nikto (2.6.1); Debian non-free / Ubuntu multiverse ship 2.1.5 [verify 2026-12-01]
 git clone https://github.com/sullo/nikto ~/ctf/tools/nikto
 ~/ctf/tools/nikto/program/nikto.pl -h http://target.com
 ```
 
 ### JWT
 ```bash
-# jwt_tool (no distro package; Kali's jwt-tools is libjwt's CLI, a different tool)
+# jwt_tool (no distro package; Kali's jwt-tools is libjwt's CLI, a different tool) [verify 2026-12-01]
 git clone https://github.com/ticarpi/jwt_tool ~/ctf/tools/jwt_tool
 pip install -r ~/ctf/tools/jwt_tool/requirements.txt    # into ~/ctf/venv
 python3 ~/ctf/tools/jwt_tool/jwt_tool.py "$JWT"
@@ -134,8 +149,9 @@ sudo apt install cyberchef        # Kali: offline copy
 pip install pycryptodome cryptography sympy gmpy2
 
 # SageMath (there is no "sage-math" pip package)
-sudo apt install sagemath                  # Kali; not packaged in Debian 13 / Ubuntu 24.04
-conda create -n sage sage python=3.13      # elsewhere: conda-forge (official route)
+sudo apt install sagemath                  # Kali
+# Debian 13 and Ubuntu 24.04 don't package it [verify 2026-12-01]; elsewhere use conda-forge (official route):
+conda create -n sage sage python=3.13
 ```
 
 ### RsaCtfTool
@@ -188,13 +204,14 @@ def decode_common(data):
 
 ### Disassemblers
 ```bash
-# Ghidra 12.2 needs JDK 25
+# Ghidra 12.2 needs JDK 25 [verify 2026-12-01]
 sudo apt install ghidra                    # Kali (pulls openjdk-25-jdk)
 # Elsewhere: JDK 25 + release zip from https://github.com/NationalSecurityAgency/ghidra/releases
-sudo apt install openjdk-25-jdk            # Debian 13, Ubuntu 24.04 (noble-updates)
+# openjdk-25-jdk is packaged in Debian 13 and in Ubuntu 24.04's noble-updates [verify 2026-12-01]
+sudo apt install openjdk-25-jdk
 unzip ghidra_*_PUBLIC_*.zip -d ~/ctf/tools && ~/ctf/tools/ghidra_*_PUBLIC/ghidraRun
 
-# Radare2 - Kali/Ubuntu: sudo apt install radare2 (not in Debian 13); upstream recommends git
+# Radare2 - Kali/Ubuntu: sudo apt install radare2 (not in Debian 13); upstream recommends git [verify 2026-12-01]
 git clone https://github.com/radareorg/radare2 ~/ctf/tools/radare2 && ~/ctf/tools/radare2/sys/install.sh
 
 # Binary Ninja (commercial, has free version)
@@ -223,6 +240,9 @@ pipx install binary-refinery
 
 ### Pwn Helpers
 ```bash
+# pwntools (into ~/ctf/venv). Exploit template: CTF_Cheat_Sheets, "pwntools Exploit Skeleton"
+pip install pwntools
+
 # ROP gadgets (pwntools already pulls ROPgadget into ~/ctf/venv)
 pipx install ROPGadget ropper
 
@@ -249,7 +269,8 @@ python3 -m venv ~/ctf/venv-angr && ~/ctf/venv-angr/bin/pip install angr
 ### Android / APK
 ```bash
 sudo apt install apktool           # decode/rebuild resources + smali
-sudo apt install jadx              # Kali; elsewhere zip from https://github.com/skylot/jadx/releases (Java 11+)
+# jadx needs Java 11+ [verify 2026-12-01]
+sudo apt install jadx              # Kali; elsewhere zip from https://github.com/skylot/jadx/releases
 ```
 
 ---
@@ -270,23 +291,24 @@ sudo apt install foremost
 
 ### Binwalk
 ```bash
-sudo apt install binwalk     # v2.x (2.4.3 Debian/Kali, 2.3.4 Ubuntu 24.04): binwalk -e fw.bin -> ./_fw.bin.extracted/
+# v2.x: 2.4.3 Debian/Kali, 2.3.4 Ubuntu 24.04 [verify 2026-12-01]. Extracts to ./_fw.bin.extracted/
+sudo apt install binwalk
 sudo apt install binwalk3    # Kali: v3 (Rust rewrite), command is `binwalk3`
 cargo install binwalk        # v3 elsewhere; extractor dependencies not included
 ```
 
-v3 (3.1.0): `-e` and `-Me` still extract, but output lands in `./extractions/fw.bin.extracted/` (`--directory` to change). Docs: [binwalk wiki](https://github.com/ReFirmLabs/binwalk/wiki).
+v3 (3.1.0) keeps `-e` (extract) and `-M` (recursive, so `-Me` still works) but writes to `./extractions/fw.bin.extracted/` by default. The directory flag in 3.1.0 is the same as in v2, `-C, --directory <dir>` (v3 default: `extractions`); unreleased upstream master renames the short form to `-d`, so use `--directory` in scripts. Docs: [binwalk wiki](https://github.com/ReFirmLabs/binwalk/wiki). [verify 2026-12-01]
 
 ### Image Forensics
 ```bash
-# Steganography
-sudo apt install steghide stegseek     # stegseek: fast steghide cracker (replaces stegcracker)
+# Steganography: stegseek is a steghide passphrase cracker (far faster than stegcracker in StegSeek's own benchmark)
+sudo apt install steghide stegseek
 sudo gem install zsteg                 # PNG/BMP LSB detection (needs ruby, see Pwn Helpers)
 # StegSolve (bit planes): Java GUI, needs a JRE; jar not packaged by Kali/Debian
 
 # Image analysis
 sudo apt install libimage-exiftool-perl   # provides `exiftool`
-pip install pillow
+pip install pillow numpy                  # PIL for LSB and bit-plane scripts
 
 # Audio steganography
 sudo apt install audacity
@@ -294,7 +316,7 @@ sudo apt install audacity
 
 ### Memory Analysis
 ```bash
-# Volatility 3 - entrypoint is `vol`
+# Volatility 3 - entrypoint is `vol` [verify 2026-12-01]
 pipx install volatility3
 
 # Alternative: development version from GitHub
@@ -303,7 +325,7 @@ git clone https://github.com/volatilityfoundation/volatility3.git
 
 ### Disk Images
 ```bash
-# The Sleuth Kit CLI (mmls, fls, icat, tsk_recover); apt's autopsy is the legacy 2.24 web UI
+# The Sleuth Kit CLI (mmls, fls, icat, tsk_recover); apt's autopsy is the legacy 2.24 web UI [verify 2026-12-01]
 sudo apt install sleuthkit autopsy
 
 # Partition recovery + file carving (testdisk ships photorec)
@@ -342,63 +364,15 @@ tshark -r capture.pcap -Y "dns" -T fields -e dns.qry.name
 
 ## 🐍 Python Environment
 
-### Essential Libraries
+### General-Purpose Libraries
 ```bash
-# In ~/ctf/venv (see Environment Setup)
-# Core libraries
-pip install requests urllib3 pycryptodome
-pip install numpy matplotlib pillow
-
-# CTF-specific (angr: own venv, see Symbolic Execution)
-pip install pwntools z3-solver
-
-# Web scraping
-pip install beautifulsoup4 selenium scrapy
-
-# Data analysis
-pip install pandas jupyter
+# In ~/ctf/venv (see Environment Setup). Libraries tied to one challenge category are
+# installed in that category's section above; these are the cross-category ones.
+pip install numpy matplotlib       # bit-plane and LSB scripts, plots
+pip install pandas jupyter         # data analysis
 ```
 
-### Pwntools Setup
-```python
-# Example pwntools template
-from pwn import *
-
-# Set context
-context.arch = 'amd64'
-context.os = 'linux'
-
-# Connect to target
-p = remote('target.com', 1337)
-# or p = process('./binary')
-
-# Interact
-p.sendline(b'input')
-response = p.recvline()
-p.interactive()
-```
-
----
-
-## 🔧 Development Tools
-
-### Text Editors & IDEs
-```bash
-# Vim with plugins
-sudo apt install vim
-curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
-    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-
-# VS Code
-# Download from https://code.visualstudio.com/
-```
-
-### Version Control
-```bash
-sudo apt install git
-git config --global user.name "Your Name"
-git config --global user.email "your.email@example.com"
-```
+pwntools is installed under [Pwn Helpers](#pwn-helpers); the exploit skeleton is in [[CTF_Cheat_Sheets|CTF Cheat Sheets]].
 
 ---
 
@@ -408,12 +382,6 @@ git config --global user.email "your.email@example.com"
 ```bash
 # Kali Linux in Docker
 docker run -it kalilinux/kali-rolling
-
-# Custom CTF container
-docker run -it --rm \
-    -v ~/ctf:/ctf \
-    -p 8080:8080 \
-    ubuntu:24.04 /bin/bash
 ```
 
 ### Docker CTF Images
@@ -539,8 +507,8 @@ echo "3. Configure your shell aliases and activate ~/ctf/venv"
 - **SageMath install**: https://doc.sagemath.org/html/en/installation/
 
 ### Related Guides
-[[CTF_Challenge_Methodology|Methodology]] · [[CTF_Cheat_Sheets|Cheat Sheets]] · [[sop-reverse-engineering|RE SOP]] · [[sop-forensics-investigation|Forensics SOP]]
+[[CTF-Index|CTF Getting Started]] · [[CTF_Challenge_Methodology|Methodology]] · [[CTF_Cheat_Sheets|Cheat Sheets]] · [[sop-reverse-engineering|RE SOP]] · [[sop-forensics-investigation|Forensics SOP]]
 
 ---
 
-**Last Updated:** 2026-11-07
+**Last Updated:** 2026-12-01

@@ -7,11 +7,11 @@
 # Checks:
 #   1. Every sop-*.md has 'updated:' in YAML front matter
 #   2. Every sop-*.md cross-references Legal & Ethics
-#   3. [verify YYYY-MM-DD] markers older than the cadence in tools/verification-cadence.sh
+#   3. [verify YYYY-MM-DD] markers (Investigations, Security, CTF) older than the cadence in tools/verification-cadence.sh
 #   4. Wikilink targets (in Investigations, Security, CTF) resolve to real basenames in the vault
 #   5. .omc/vault-state.md total count matches the filesystem
 #   6. [[file#heading]] wikilink anchors resolve (tools/wikianchor_check.py)
-#   7. In-file [text](#anchor) links resolve, e.g. TOC entries (tools/anchor_check.py)
+#   7. In-file [text](#anchor) links resolve, e.g. TOC entries (Investigations, Security, CTF; tools/anchor_check.py)
 
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -62,7 +62,7 @@ else
         warn "$file has stale [verify $date_str] (>$VERIFY_CADENCE_DAYS days old)"
       fi
     fi
-  done < <(grep -rn "\[verify [0-9]" Investigations Security 2>/dev/null || true)
+  done < <(grep -rn "\[verify [0-9]" Investigations Security CTF 2>/dev/null || true)
 fi
 
 # 4. Wikilink targets exist
@@ -115,7 +115,7 @@ fi
 
 # 7. In-file [text](#anchor) links resolve (TOC entries break when headings are renamed)
 echo "[7/7] Checking in-file anchor links ..."
-mapfile -t md_files < <(find Investigations Security -name '*.md' -type f | sort)
+mapfile -t md_files < <(find Investigations Security CTF -name '*.md' -type f | sort)
 if ! out=$(python3 -I tools/anchor_check.py "${md_files[@]}" 2>&1); then
   while IFS= read -r l; do warn "$l"; done < <(grep -v 'broken: none$' <<<"$out")
 fi

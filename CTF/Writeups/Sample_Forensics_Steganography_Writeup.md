@@ -8,7 +8,7 @@ tags:
   - lsb
   - image-analysis
   - exif-data
-updated: 2026-11-07
+updated: 2026-12-01
 ---
 
 # 🕵️ Sample Forensics Challenge: Hidden Image Data
@@ -16,11 +16,24 @@ updated: 2026-11-07
 **Challenge**: Picture Perfect
 **Category**: Forensics
 **Points**: 200
-**Time Spent**: 1.5 hours
 **Event**: Beginner CTF 2024
 **Team**: Team Example
 **Author**: CTF Guide
 **Date**: 2024-01-15
+
+## Table of Contents
+
+1. [Challenge Summary](#-challenge-summary)
+2. [Analysis](#-analysis)
+3. [Solution Approach](#-solution-approach)
+4. [Technical Details](#-technical-details)
+5. [The Solution](#-the-solution)
+6. [Flag](#-flag)
+7. [Reflection](#-reflection)
+8. [References](#-references)
+9. [Acknowledgments](#-acknowledgments)
+10. [Challenge Rating](#-challenge-rating)
+11. [Appendix](#-appendix)
 
 ---
 
@@ -57,12 +70,12 @@ ls -l suspicious_image.png
 
 ```text
 suspicious_image.png: PNG image data, 1024 x 768, 8-bit/color RGB, non-interlaced
--rw-rw-r-- 1 dev dev 1524526 Jan 15  2024 suspicious_image.png
+-rw-rw-r-- 1 dev dev 1408338 Jan 15  2024 suspicious_image.png
 ```
 
 ### Key Observations
 1. **File Type**: PNG, 1024x768, 8-bit RGB. PNG is **lossless**, so individual pixel bits survive saving - pixel-level LSB hiding is possible
-2. **File Size**: ~1.5 MB is normal for a photo-like lossless PNG, so size alone is not a signal here
+2. **File Size**: ~1.4 MB is normal for a photo-like lossless PNG, so size alone is not a signal here
 3. **Hint Analysis**: "details you can't see" suggests metadata or steganography
 
 Let's check for obvious strings:
@@ -95,8 +108,9 @@ A PNG has no JPEG-style EXIF segment. Text metadata lives in **`tEXt`** (Latin-1
    ```text
    ExifTool Version Number         : 12.76
    File Name                       : suspicious_image.png
-   File Size                       : 1525 kB
+   File Size                       : 1408 kB
    File Type                       : PNG
+   File Type Extension             : png
    MIME Type                       : image/png
    Image Width                     : 1024
    Image Height                    : 768
@@ -116,7 +130,7 @@ A PNG has no JPEG-style EXIF segment. Text metadata lives in **`tEXt`** (Latin-1
    ```
 
    ```text
-   File: suspicious_image.png (1524526 bytes)
+   File: suspicious_image.png (1408338 bytes)
      chunk IHDR at offset 0x0000c, length 13
        1024 x 768 image, 24-bit RGB, non-interlaced
      chunk tEXt at offset 0x00025, length 68, keyword: Comment
@@ -175,14 +189,14 @@ For PNG/BMP, `zsteg` tries the common bit-plane/channel/order combinations in on
 zsteg suspicious_image.png
 ```
 
-Output (abridged: first 3 of many lines):
+Output (abridged: the two real hits and the first noise line):
 ```text
 meta Comment        .. text: "VGhlIGZpcnN0IGNsdWUgaXM6IGxvb2sgZGVlcGVyIGluIHRoZSBwaXhlbHM="
-imagedata           .. file: VAX-order 68k Blit mpx/mux executable
 b1,r,lsb,xy         .. text: "flag{steganography_is_everywhere_in_the_pixels_2024}"
+b1,rgb,lsb,xy       .. file: Berkeley vfont data
 ```
 
-`b1,r,lsb,xy` = 1 bit per pixel, red channel, pixels in `xy` (row-major) order. The other hits (`imagedata` "file:" guesses, random short strings, "OpenPGP key" matches in the full output) are noise from `file` magic on random bits. Dump the payload with `-E` to see where it ends:
+`b1,r,lsb,xy` = 1 bit per pixel, red channel, pixels in `xy` (row-major) order. The other hits (`file:` guesses such as `Berkeley vfont data`, random short strings) are noise from `file` magic on random bits. Dump the payload with `-E` to see where it ends:
 
 ```bash
 zsteg -E b1,r,lsb,xy suspicious_image.png | head -c 53 | xxd
@@ -219,7 +233,7 @@ The challenge hides the payload in the red channel's least significant bit:
 4. Green and blue are untouched; extraction reverses the steps and stops at the NUL
 
 ### Why PNG, not JPEG
-LSB-in-pixels only works on **lossless** formats (PNG, BMP). JPEG stores quantised DCT coefficients, not pixel values, so encoding scrambles the low bits: re-saving this PNG as a quality-95 JPEG flips about half of the red LSBs (49.8% for this image), i.e. the bit plane becomes random. Running the same extraction on the JPEG shows it (the junk bytes differ from image to image):
+LSB-in-pixels only works on **lossless** formats (PNG, BMP). JPEG stores quantised DCT coefficients, not pixel values, so encoding scrambles the low bits: re-saving this PNG as a quality-95 JPEG flips about half of the red LSBs (49.95% for this image, 392844 of 786432), i.e. the bit plane becomes random. Running the same extraction on the JPEG shows it (the junk bytes differ from image to image and with the JPEG encoder version):
 
 ```python
 from PIL import Image
@@ -230,7 +244,7 @@ print(binary_to_ascii(extract_lsb_steganography("resaved.jpg"))[:40])
 ```
 
 ```text
-Wbo+q.<q+z[:{1
+[3h.r[IC"4'mjr.K4[_@?l<<kE]V}b~tV6O#bZ8U
 ```
 
 JPEG challenges hide data in the DCT domain instead: `steghide` (passphrase-protected), `outguess`, and `stegseek` to crack a steghide passphrase with a wordlist. See the appendix.
@@ -470,10 +484,66 @@ stegseek image.jpg wordlist.txt           # crack a steghide passphrase
 outguess -r image.jpg output.txt
 ```
 
+### How the Challenge Was Built
+The image is rebuilt deterministically with Pillow and numpy: a seeded gradient-plus-noise cover, the flag plus one NUL byte written MSB-first into bit 0 of the red channel in row-major order, and the Base64 clue in a `tEXt` chunk. `PngInfo.add_text` writes `tEXt` (not `iTXt` or `zTXt`) for a Latin-1 value and Pillow places it directly after `IHDR`, so no hand-built chunk is needed. Save as `build_image.py` and run `python3 build_image.py`:
+
+```python
+#!/usr/bin/env python3
+"""Build suspicious_image.png for the steganography sample challenge.
+
+Deterministic: a seeded gradient-plus-noise RGB image. The flag is hidden in
+bit 0 of the red channel (one bit per pixel, MSB-first, row-major) with a NUL
+terminator, and a Base64 clue is stored in a PNG tEXt chunk (keyword
+'Comment') placed right after IHDR.
+"""
+import base64
+
+import numpy as np
+from PIL import Image
+from PIL.PngImagePlugin import PngInfo
+
+W, H = 1024, 768
+FLAG = b"flag{steganography_is_everywhere_in_the_pixels_2024}"
+COMMENT = base64.b64encode(b"The first clue is: look deeper in the pixels").decode("ascii")
+assert COMMENT == "VGhlIGZpcnN0IGNsdWUgaXM6IGxvb2sgZGVlcGVyIGluIHRoZSBwaXhlbHM="
+
+# 1. Deterministic cover image: per-channel gradients plus low-amplitude noise
+rng = np.random.default_rng(1337)
+xs = np.arange(W, dtype=np.uint16)[None, :]        # shape (1, W)
+ys = np.arange(H, dtype=np.uint16)[:, None]        # shape (H, 1)
+gradient = np.empty((H, W, 3), dtype=np.uint16)
+gradient[..., 0] = xs * 255 // (W - 1)              # red: left -> right
+gradient[..., 1] = ys * 255 // (H - 1)              # green: top -> bottom
+gradient[..., 2] = (xs + ys) * 255 // (W + H - 2)   # blue: diagonal
+noise = rng.integers(0, 16, size=(H, W, 3), dtype=np.uint16)
+pixels = ((gradient + noise) & 0xFF).astype(np.uint8)
+
+# 2. Embed flag + NUL, MSB-first, into bit 0 of red, row-major
+payload = FLAG + b"\x00"
+bits = np.unpackbits(np.frombuffer(payload, dtype=np.uint8))  # MSB-first
+red = pixels[:, :, 0].reshape(-1)
+red[: len(bits)] = (red[: len(bits)] & 0xFE) | bits
+pixels[:, :, 0] = red.reshape(H, W)
+
+# 3. tEXt chunk with keyword 'Comment' (Pillow writes tEXt for Latin-1 values)
+pnginfo = PngInfo()
+pnginfo.add_text("Comment", COMMENT)
+
+Image.fromarray(pixels, "RGB").save("suspicious_image.png", pnginfo=pnginfo)
+print(f"wrote suspicious_image.png: {W}x{H} RGB, {len(bits)} bits embedded, "
+      f"tEXt Comment = {COMMENT}")
+```
+
+```text
+wrote suspicious_image.png: 1024x768 RGB, 424 bits embedded, tEXt Comment = VGhlIGZpcnN0IGNsdWUgaXM6IGxvb2sgZGVlcGVyIGluIHRoZSBwaXhlbHM=
+```
+
+Two runs give the same file (1408338 bytes, `sha256sum` `6663af743327a53e7e38d3f9d40037a3db981296c7e305b9f305a426d1b7e56d` with Pillow 12.1.1 and numpy 2.4.1; another Pillow or zlib can change the compressed bytes, not the pixels or the chunk layout). Every transcript in this writeup was produced from that file, with ExifTool 12.76. In `strings -n 8`, the `D` before `tEXtComment` is the 0x44 chunk-length byte and the `$H` after the Base64 value is the first two bytes of the chunk CRC (`24 48 a4 85`).
+
+The payload occupies the first 424 pixels of row 0 only; 211 of them differ from the clean cover, the other 213 already carried the right bit. The JPEG junk line in "Why PNG, not JPEG" is the first 40 of 42 printable bytes the extraction collected before meeting a NUL; it depends on the JPEG encoder Pillow bundles.
+
 ---
 
-**Challenge**: `Picture Perfect`
-**Points**: `200`
 **Completion Time**: `1.5 hours`
 **Team Size**: `1 member`
 **First Blood**: `NO`
@@ -481,4 +551,4 @@ outguess -r image.jpg output.txt
 
 ---
 
-**Last Updated:** 2026-11-07
+**Last Updated:** 2026-12-01

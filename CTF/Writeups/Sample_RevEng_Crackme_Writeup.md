@@ -8,7 +8,7 @@ tags:
   - ghidra
   - static-analysis
   - algorithm-extraction
-updated: 2026-11-07
+updated: 2026-12-01
 ---
 
 # 🔧 Sample Reverse Engineering Challenge: Simple Crackme
@@ -20,6 +20,20 @@ updated: 2026-11-07
 **Team**: Team Example
 **Author**: CTF Guide
 **Date**: 2024-01-15
+
+## Table of Contents
+
+1. [Challenge Summary](#-challenge-summary)
+2. [Analysis](#-analysis)
+3. [Solution Approach](#-solution-approach)
+4. [Technical Details](#-technical-details)
+5. [The Solution](#-the-solution)
+6. [Flag](#-flag)
+7. [Reflection](#-reflection)
+8. [References](#-references)
+9. [Alternative Approaches](#-alternative-approaches)
+10. [Challenge Rating](#-challenge-rating)
+11. [Appendix](#-appendix)
 
 ---
 
@@ -495,6 +509,111 @@ jne    sum_loop                ; continue if not done
 cmp    eax, 0x40               ; compare sum with 64
 ```
 
+### How the Challenge Was Built
+The binary is a plain gcc build of the decompiled functions above, unchanged. Save as `license_validator.c` and compile with `gcc -O0 -no-pie -fno-stack-protector -o license_validator license_validator.c` (gcc 13.3.0, Ubuntu 24.04):
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int validate_license(char *license_key) {
+    int len;
+    int sum;
+    int i;
+
+    len = strlen(license_key);
+    if (len != 16) {
+        return 0;
+    }
+
+    /* Check if all characters are digits */
+    for (i = 0; i < len; i++) {
+        if (license_key[i] < '0' || license_key[i] > '9') {
+            return 0;
+        }
+    }
+
+    /* Calculate sum of digits */
+    sum = 0;
+    for (i = 0; i < len; i++) {
+        sum += (license_key[i] - '0');
+    }
+
+    /* Check if sum equals 64 */
+    if (sum == 64) {
+        return 1;
+    }
+
+    return 0;
+}
+
+void print_flag(void) {
+    printf("Congratulations! Here's your flag: %s\n",
+           "flag{r3v3rs3_3ng1n33r1ng_m4d3_34sy_2024}");
+}
+
+int main(int argc, char **argv) {
+    if (argc != 2) {
+        puts("Usage: ./license_validator [license_key]");
+        return 1;
+    }
+
+    if (validate_license(argv[1]) == 1) {
+        print_flag();
+        return 0;
+    } else {
+        puts("Invalid license key format!");
+        return 1;
+    }
+}
+```
+
+On that toolchain the build is deterministic (two builds from the same source are byte-identical): `file` prints the Initial Reconnaissance line unchanged, BuildID `efabddc4f1e9bdba6fc9c5af459234c5046c3aab` included, the size is 16056 bytes and `sha256sum` gives `020a26480669e2c8863e0907451bf4d22078f93d1a2fa0894a24c39935132665`. With another compiler or glibc both the BuildID and the byte size change; the logic does not. The checksec table follows from `readelf`:
+
+```text
+$ readelf -h license_validator | grep Type
+  Type:                              EXEC (Executable file)
+$ readelf -lW license_validator | grep -E "GNU_STACK|GNU_RELRO"
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x002df8 0x0000000000403df8 0x0000000000403df8 0x000208 0x000208 R   0x1
+$ readelf -d license_validator | grep -E "BIND_NOW|FLAGS"
+$ readelf --dyn-syms -W license_validator | grep -c stack_chk
+0
+```
+
+`EXEC` rather than `DYN` is No PIE (fixed base address `0x400000`); `GNU_STACK` without the `E` flag is NX enabled; a `GNU_RELRO` segment with no `BIND_NOW` is Partial RELRO; and no `__stack_chk_fail` import means no canary — the four columns of the table, in order.
+
+The rebuilt binary behaves as transcribed:
+
+```text
+$ ./license_validator
+Usage: ./license_validator [license_key]
+$ ./license_validator test123
+Invalid license key format!
+$ ./license_validator 12345678901234567890
+Invalid license key format!
+$ ./license_validator 4444444444444444
+Congratulations! Here's your flag: flag{r3v3rs3_3ng1n33r1ng_m4d3_34sy_2024}
+$ ./license_validator 8888888800000000
+Congratulations! Here's your flag: flag{r3v3rs3_3ng1n33r1ng_m4d3_34sy_2024}
+```
+
+`solve.py` (Final Exploit above), run next to the binary, prints the Execution Output block line for line, the two alternative keys included. `strings license_validator | grep -E "(flag|key|valid|sum|64)"` prints the eight Method 4 lines in exactly that order: `/lib64/ld-linux-x86-64.so.2` comes first because the `.interp` section precedes `.rodata`, and the last three lines (`license_validator.c`, `validate_license`, `print_flag`) are names from the unstripped `.symtab`, which follows the string literals. The GDB sketch in "Assembly Code Analysis" matches the real code; filtered down to the instructions that carry the constants:
+
+```text
+$ gdb -q -batch -ex "disas validate_license" ./license_validator | grep -E "cmp|sub"
+   0x000000000040117e <+8>:	sub    $0x20,%rsp
+   0x0000000000401195 <+31>:	cmpl   $0x10,-0xc(%rbp)
+   0x00000000004011be <+72>:	cmp    $0x2f,%al
+   0x00000000004011d2 <+92>:	cmp    $0x39,%al
+   0x00000000004011e4 <+110>:	cmp    -0xc(%rbp),%eax
+   0x000000000040120c <+150>:	sub    $0x30,%eax
+   0x0000000000401219 <+163>:	cmp    -0xc(%rbp),%eax
+   0x000000000040121e <+168>:	cmpl   $0x40,-0x4(%rbp)
+```
+
+`len` lives in `-0xc(%rbp)`, `i` in `-0x8(%rbp)` and `sum` in `-0x4(%rbp)`: `0x10` for the length, `0x2f`/`0x39` for the digit range, `0x30` for the ASCII-to-digit step and `0x40` for the sum. The Method 3 breakpoint script works as described, printing `Trying: 4444444444444444` and `Trying: test123` ahead of the respective runs. The arithmetic in Challenges Faced holds: `0x34` is the ASCII code of `4`, so 16 × 0x34 = 832 is what summing raw bytes would give, against 16 × 4 = 64 for the digit sum the program computes.
+
 ---
 
 **Completion Time**: `2 hours`
@@ -504,4 +623,4 @@ cmp    eax, 0x40               ; compare sum with 64
 
 ---
 
-**Last Updated:** 2026-11-07
+**Last Updated:** 2026-12-01

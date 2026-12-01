@@ -1,5 +1,5 @@
 ---
-generated: 2026-11-09
+generated: 2026-12-01
 generator: tools/build-vault-state.sh
 ---
 
@@ -47,12 +47,12 @@ generator: tools/build-vault-state.sh
 - `sop-ai-vulnerability-evasion-guide` — AI Vulnerability & Evasion Testing — Field Guide (updated 2026-11-06)
 - `sop-ai-vulnerability-evasion` — AI/ML Vulnerability & Evasion Testing SOP (updated 2026-11-06)
 - `sop-cloud-forensics` — Cloud Forensics SOP (updated 2026-10-30)
-- `sop-cryptography-analysis` — Cryptography Analysis SOP (updated 2026-11-02)
+- `sop-cryptography-analysis` — Cryptography Analysis SOP (updated 2026-12-01)
 - `sop-email-bec-forensics` — Email & BEC Forensics SOP (updated 2026-10-30)
-- `sop-forensics-investigation` — Digital Forensics Investigation SOP (updated 2026-10-30)
+- `sop-forensics-investigation` — Digital Forensics Investigation SOP (updated 2026-12-01)
 - `sop-hash-generation-methods` — Hash Generation Methods for Evidence Integrity (updated 2026-10-30)
 - `sop-malware-analysis` — Malware Analysis SOP (updated 2026-10-18)
-- `sop-reverse-engineering` — Reverse Engineering (updated 2026-10-31)
+- `sop-reverse-engineering` — Reverse Engineering (updated 2026-12-01)
 - `sop-saas-log-forensics` — SaaS Log Forensics SOP (updated 2026-10-30)
 - `sop-smart-contract-audit` — Smart Contract Audit SOP (updated 2026-11-04)
 
@@ -67,7 +67,7 @@ generator: tools/build-vault-state.sh
 - `sop-linux-pentest` — Linux Pentesting SOP (Authorized) (updated 2026-11-05)
 - `sop-mobile-security` — Mobile Security (iOS & Android) (updated 2026-11-08)
 - `sop-vulnerability-research` — Vulnerability Research SOP (updated 2026-10-31)
-- `sop-web-application-security` — Web Application Security Testing SOP (updated 2026-11-08)
+- `sop-web-application-security` — Web Application Security Testing SOP (updated 2026-12-01)
 - `sop-wireless-rf-pentest` — Wireless & RF Pentesting (Authorized) (updated 2026-11-07)
 
 ## Counts

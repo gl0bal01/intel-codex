@@ -7,7 +7,7 @@ tags:
   - caesar-cipher
   - variable-shift
   - pattern-recognition
-updated: 2026-11-07
+updated: 2026-12-01
 ---
 
 # 🔐 Sample Crypto Challenge: Caesar Cipher with Twist
@@ -19,6 +19,18 @@ updated: 2026-11-07
 **Team**: Team Example
 **Author**: CTF Guide
 **Date**: 2024-01-15
+
+## Table of Contents
+
+1. [Challenge Summary](#-challenge-summary)
+2. [Analysis](#-analysis)
+3. [Solution Approach](#-solution-approach)
+4. [Technical Details](#-technical-details)
+5. [The Solution](#-the-solution)
+6. [Flag](#-flag)
+7. [Reflection](#-reflection)
+8. [References](#-references)
+9. [Appendix](#-appendix)
 
 ---
 
@@ -342,4 +354,4 @@ Kdlo Geiwev. Ymj rkmout thyjolz vwzbp jc nkgx. Jzfc rxms vf tzou{gvwth_ufckg_pm_
 
 ---
 
-**Last Updated:** 2026-11-07
+**Last Updated:** 2026-12-01
