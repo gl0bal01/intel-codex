@@ -717,7 +717,7 @@ $ pwn checksec ./chall_hard
 
 Two details in the source make the writeup reproducible. `setvbuf(stdout, NULL, _IONBF, 0)` disables stdio buffering so the `Name: ` prompt reaches a pipe or socket immediately; without that line, the same `recvuntil(b"Name: ")` under pwntools times out and returns `b''`, because a prompt without a newline just sits in the buffer. And `exit(0)` in `win` ends the process cleanly instead of returning into whatever follows the payload on the stack.
 
-Reproduce: put `chall.c` and `solve.py` in one directory, build with the command above, run `python3 solve.py`. The addresses (`0x4011b6`, `0x40101a`) are fixed by `-no-pie` and the exact source; a different gcc may lay the functions out differently, so re-run `nm chall | grep win` after building.
+Reproduce: put `chall.c` and `solve.py` in one directory, build with the command above, run `python3 solve.py`. The addresses (`0x4011b6`, `0x40101a`) are fixed by `-no-pie` and the exact source; a different gcc may lay the functions out differently, so re-run `nm chall | grep win` after building. The stack addresses in the gdb transcripts (`0x7fffffffd398` and its neighbours) will differ on your machine: gdb turns ASLR off, but where the stack starts still depends on the program's path and the environment variables. The `$rsp % 16` values and the distances between addresses stay the same, and those are what the offset and alignment checks rely on.
 
 #### The `system()` variant used for the alignment crash
 Same file with the body of `win` replaced:
