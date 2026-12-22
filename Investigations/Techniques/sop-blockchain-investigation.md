@@ -195,6 +195,7 @@ Off-chain pivots are the only practical path:
 | Polkadot               | [polkadot.subscan.io](https://polkadot.subscan.io/)    | Substrate-based; parachains have their own subscan deployments       |
 | Cosmos hubs            | [mintscan.io](https://www.mintscan.io/)                | Multi-chain Cosmos / IBC                                             |
 | NEAR                   | [nearblocks.io](https://nearblocks.io/)                | Account-based                                                        |
+| Nano (XNO)             | [nanexplorer.com](https://nanexplorer.com/)            | Block-lattice: one chain per account; each transfer is a send block plus the recipient's receive block |
 | Aptos / Sui            | [aptoscan.com](https://aptoscan.com/) / [suiscan.xyz](https://suiscan.xyz/) | Move-based chains                                       |
 
 [verify 2026-10-29 — explorer URL stability]
